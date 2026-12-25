@@ -1,55 +1,40 @@
 ## FAQ_Of_LLM_Interview
 
-大模型算法岗面试题(含答案):
-常见问题和概念解析 "大模型面试题"、"算法岗面试"、"面试常见问题"、"大模型算法面试"、"大模型应用基础"
+大模型算法学习笔记与面试记录仓库。
+
+之前目录建得比较早、也比较零散，好多章节只留了空文件名。这次按**从基础到工程落地**的学习顺序重新整理了一遍，补齐了算法、微调、分布式训练、推理部署、强化学习对齐、文档处理与 RAG 等确定性知识内容，并配好了示意图；原来的面试记录整体挪到了 `99-面试问题记录/`，内容原样保留。
 
 - [面试必问问题](面试必问问题.md)
+- [工作职业规划](工作职业规划.md)
 
-### 个人理解
+---
 
-#### 1. 数学与编程基础
-- 线性代数：掌握矩阵运算、特征值与向量空间变换。
-- 多元微积分及偏导数：梯度下降和反向传播原理，链式法则。
-- 统计学与概率论：理解特征分布、贝叶斯推理及概率预测模型。
-- PyTorch 或类似框架：熟悉模型构建逻辑、架构设计、损失函数定义及训练流程。通过实践编写简单网络，逐步过渡到复杂模型
+### 学习路线与目录导航
 
-#### 2. 模型架构
-- Transformer 及其变体：注意力机制、位置编码和多头自注意力，重点在预训练与微调策略。
-- 前馈神经网络（FFN）：作为非线性变换模块，提升模型表达能力。
-- 混合专家模型（MoE）：探索稀疏激活机制。
-- 扩散模型与多模态架构：噪声注入与去噪过程，以及跨模态融合技术。重点分析如何将文本条件融入图像生成，实现条件概率建模。
-- 高效优化技术：参数高效微调（PEFT）、模型量化与知识蒸馏。
+| 章节 | 主要内容 | 章节文档 |
+| :--- | :--- | :--- |
+| **[01-机器学习与深度学习基础](01-机器学习与深度学习基础/README.md)** | 聚类/分类/GBDT、PyTorch 张量与梯度下降、CNN/YOLO、RNN→LSTM/GRU | [聚类与分类](01-机器学习与深度学习基础/传统机器学习-聚类与分类.md) · [PyTorch入门](01-机器学习与深度学习基础/PyTorch入门与张量操作.md) · [搭建神经网络](01-机器学习与深度学习基础/PyTorch搭建神经网络.md) · [CNN](01-机器学习与深度学习基础/CNN卷积神经网络基础.md) · [YOLO实战](01-机器学习与深度学习基础/YOLO目标检测实战.md) · [RNN](01-机器学习与深度学习基础/RNN循环神经网络基础.md) · [TensorFlow](01-机器学习与深度学习基础/TensorFlow简介.md) |
+| **[02-Transformer与大模型架构](02-Transformer与大模型架构/README.md)** | Transformer 结构、手写代码、GPT/BERT/T5、现代 LLM 改造（BPE/RoPE/GQA/MLA/RMSNorm/SwiGLU/MoE） | [Transformer结构](02-Transformer与大模型架构/Transformer模型结构.md) · [手写Transformer](02-Transformer与大模型架构/PyTorch从0开始编写Transformer.md) · [GPT/BERT/T5](02-Transformer与大模型架构/经典语言模型-GPT_BERT_T5.md) · [现代核心机制与演进](02-Transformer与大模型架构/现代大模型核心机制与演进.md) |
+| **[03-高效微调篇](03-高效微调篇/README.md)** | SFT 数据与显存估算、Prompt/Prefix/P-Tuning v1&v2、LoRA/QLoRA、权重合并与避坑、超参详解 | [微调基础与数据](03-高效微调篇/微调基础与数据构建.md) · [Prompt-Tuning](03-高效微调篇/Prompt-Tuning原理与实战.md) · [Prefix-Tuning](03-高效微调篇/Prefix-Tuning原理与实战.md) · [P-Tuning](03-高效微调篇/P-Tuning原理与实战.md) · [LoRA与QLoRA](03-高效微调篇/LoRA与QLoRA原理与实战.md) · [PEFT进阶与避坑](03-高效微调篇/PEFT进阶操作与避坑指南.md) · [参数详解](03-高效微调篇/微调训练参数详解.md) |
+| **[04-分布式训练篇](04-分布式训练篇/README.md)** | 训练显存账、DDP/TP/PP、集合通信、DeepSpeed ZeRO 1/2/3 与 Offload、Accelerate 封装 | [分布式与环境配置](04-分布式训练篇/分布式训练与环境配置.md) · [DeepSpeed原理与实战](04-分布式训练篇/DeepSpeed原理与实战.md) · [Accelerate进阶](04-分布式训练篇/Accelerate使用进阶.md) |
+| **[05-推理加速与模型部署](05-推理加速与模型部署/README.md)** | Prefill/Decode、KV Cache 显存计算、解码参数、FP16/BF16/INT4/AWQ/GPTQ/GGUF、vLLM/SGLang/Ray | [KV-Cache与显存分析](05-推理加速与模型部署/KV-Cache与推理显存分析.md) · [量化原理与方法](05-推理加速与模型部署/模型量化原理与方法.md) · [推理框架与部署](05-推理加速与模型部署/推理框架与部署实战.md) |
+| **[06-强化学习与大模型对齐](06-强化学习与大模型对齐/README.md)** | MDP、Bellman、Q-Learning/DQN、Actor-Critic、RLHF/PPO、DPO、GRPO/GSPO | [强化学习核心概念](06-强化学习与大模型对齐/强化学习核心概念.md) · [RLHF与PPO](06-强化学习与大模型对齐/大模型对齐-RLHF与PPO.md) · [DPO与GRPO](06-强化学习与大模型对齐/新一代对齐算法-DPO与GRPO.md) |
+| **[07-文档处理与RAG应用](07-文档处理与RAG应用/README.md)** | PDF/OCR 解析与切块、向量数据库与 ANN 索引、BM25+RRF+Rerank、API 调用与 Agent/LangGraph | [文档解析与切块](07-文档处理与RAG应用/文档解析与切块策略.md) · [向量库与检索优化](07-文档处理与RAG应用/向量数据库与检索优化.md) · [API与Agent入门](07-文档处理与RAG应用/大模型API调用与Agent入门.md) |
+| **99-面试问题记录** | 2024 / 2025 / 2026 历次真实面试记录与总结（原 `3-面试问题记录/` 迁移，内容未改） | `99-面试问题记录/` |
+| **[pytorch](pytorch/readme.md)** | 配套练手代码（梯度下降、CNN、文本分类、从零实现 Transformer）与测试数据 | [`pytorch/readme.md`](pytorch/readme.md) |
 
-#### 3. 文档处理
-- 检索增强生成（RAG）：向量数据库、嵌入模型和检索优化技巧。
-- 知识图谱与多模态文档：处理 PDF、网页或图像，集成到大模型 pipeline 中。
+---
 
-#### 4. 强化学习
-- 基础概念：理解 Markov 决策过程、价值函数与策略梯度。从 Q-Learning 到 DQN，掌握探索-利用权衡。
-- 常用算法：PPO,DPO,GRPO...
-- 大模型整合：探索 RL 与 Transformer 的结合,Agent 系统中使用奖励模型指导生成。
-- 系列完整教程链接: [强化学习](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2NDAxMDMxOQ==&action=getalbum&album_id=3994192799708102658)
+### 必备前置资料
 
-#### 5. Agent 及评测
-- Agent 系统搭建 langgraph
-- 追踪 langfuse
-- 评测 重点是数据
+阅读前如果觉得数学公式或强化学习前置看着吃力，可以先翻翻下面两个合集：
+- [数学知识合集](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2NDAxMDMxOQ==&action=getalbum&album_id=3783886508759777283)（线代、多元微积分、概率统计）
+- [强化学习系列教程](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2NDAxMDMxOQ==&action=getalbum&album_id=3994192799708102658)
 
-#### 6. 英语及其他扩展
-- 英语能力：需要多读,积累词汇和语感。
-
-### 必备知识
-
-在阅读本库前，建议补充一些数学相关知识
-- [数学知识](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2NDAxMDMxOQ==&action=getalbum&album_id=3783886508759777283)
-
-
-### 其他
-
-> 吐槽: 大模型这方向真的卷,新paper,新模型,东西出的比我读的还快
->
-> 因为作者当时对好些内容不太懂,所以写的目录好些根本就没写完,而现在又没有继续整理的打算了,之后这个库预期只更新面试记录了
-
+其它目录说明：
+- `using_files/`：全库图片资产（新增示意图集中在 `using_files/img/diagrams/`）、Attention 原始论文 PDF 与历史项目实验文件。
+- `thoughts_on_llm/`：关于 AI 时代的随想记录。
+- `z_utils/`：平时顺手存的实用 Python 工具脚本。
 
 ### *Star History*
 [![Star History Chart](https://star-history.dera.page/svg?repos=aceliuchanghong/FAQ_Of_LLM_Interview&type=Date)](https://star-history.dera.page/#aceliuchanghong/FAQ_Of_LLM_Interview&type=Date)
