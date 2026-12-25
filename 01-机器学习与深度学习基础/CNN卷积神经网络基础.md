@@ -27,9 +27,9 @@ output = (W - F + 2P) / S + 1
 最后训练的其实就是卷积核
 ```
 
-![img_3.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_3.png)
+![img_3.png](../using_files/img/PyTorch/img_3.png)
 
-![img_4.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_4.png)
+![img_4.png](../using_files/img/PyTorch/img_4.png)
 
 ```python
 import torch.nn as nn
@@ -75,9 +75,9 @@ class ConvolutionalNeuralNetwork(nn.Module):
 
 ### How
 
-![img_1.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_1.png)
+![img_1.png](../using_files/img/PyTorch/img_1.png)
 
-![img_2.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_2.png)
+![img_2.png](../using_files/img/PyTorch/img_2.png)
 
 1：单通道卷积
 
@@ -88,9 +88,9 @@ class ConvolutionalNeuralNetwork(nn.Module):
 相应的卷积核不断的在图像上进行遍历，最后得到3x3的卷积结果，结果如下2：
 ```
 
-![img_2.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_2.png)
+![img_2.png](../using_files/img/CNN/img_2.png)
 
-![img_3.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_3.png)
+![img_3.png](../using_files/img/CNN/img_3.png)
 
 2.多通道卷积1
 
@@ -106,7 +106,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
 可以这么理解：最终得到的卷积结果是原始图像各个通道上的综合信息结果。
 ```
 
-![img_4.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_4.png)
+![img_4.png](../using_files/img/CNN/img_4.png)
 
 ```text
 上述过程中，每一个卷积核的通道数量，必须要求与输入通道数量一致，
@@ -115,7 +115,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
 我们把上述图像通道如果放在一块，计算原理过程还是与上面一样，堆叠后的表示如下：
 ```
 
-![img_5.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_5.png)
+![img_5.png](../using_files/img/CNN/img_5.png)
 
 3.多通道卷积2
 
@@ -123,7 +123,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
 在上面的多通道卷积1中，输出的卷积结果只有1个通道，把整个卷积的整个过程抽象表示，过程如下：
 ```
 
-![img_6.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_6.png)
+![img_6.png](../using_files/img/CNN/img_6.png)
 
 ```text
 即：由于只有一个卷积核，因此卷积后只输出单通道的卷积结果
@@ -134,7 +134,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
 注:下面的feature map的颜色，只是为了表示不同的卷积核对应的输出通道结果，不是表示对应的输出颜色
 ```
 
-![img_7.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_7.png)
+![img_7.png](../using_files/img/CNN/img_7.png)
 
 ```python
 # 代码实现
@@ -157,7 +157,7 @@ print(out_put.shape)
 print(conv_layer.weight.shape)
 ```
 
-![img_8.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_8.png)
+![img_8.png](../using_files/img/CNN/img_8.png)
 
 ### 卷积层(Convolutional Layer)
 
@@ -202,15 +202,15 @@ CNN网络在前向传播的时候，让每个滤波器(卷积核)都在输入数
 依次进行，最终得到 4×4的结果。如果卷积核个数为2，即 2x 3x3x3，那么结果为 2x4x4。
 ```
 
-![img_6.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_6.png)
+![img_6.png](../using_files/img/PyTorch/img_6.png)
 
-![img_5.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_5.png)
+![img_5.png](../using_files/img/PyTorch/img_5.png)
 
 2. 卷积层的计算细节
 
 如图，输入图像IN是RGB图像，kernel大小是3x3x3，kernel数量(输出通道数)为5
 
-![img_7.png](..%2Fusing_files%2Fimg%2FPyTorch%2Fimg_7.png)
+![img_7.png](../using_files/img/PyTorch/img_7.png)
 
 输入矩阵格式：四个维度，依次为：样本数、图像通道数、图像高度、图像宽度
 
@@ -229,7 +229,7 @@ CNN网络在前向传播的时候，让每个滤波器(卷积核)都在输入数
 下图输入图像是RGB图像，大小是 7x7x3 (用0填充了一圈)，卷积核大小 3x3x3，用了2个卷积核，步长为2，输出结果为 3x3x2，
 下图在绿色的输出激活数据上循环演示，展示了其中每个元素都是先通过蓝色的输入数据和红色的滤波器逐元素相乘，然后求其总和，最后加上偏差得来。
 
-![convdemo.gif](..%2Fusing_files%2Fimg%2FPyTorch%2Fconvdemo.gif)
+![convdemo.gif](../using_files/img/PyTorch/convdemo.gif)
 
 3. 卷积层特点
 
@@ -255,11 +255,11 @@ CNN网络在前向传播的时候，让每个滤波器(卷积核)都在输入数
 不使用池化层：池化层不是必须的，目前有一些方法可以替代池化层，比如卷积层中使用更大的步长来降低数据体的尺寸。
 ```
 
-![img.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg.png)
+![img.png](../using_files/img/CNN/img.png)
 
 ### 全连接层(Fully-Connected Layer)
 
-![img_1.png](..%2Fusing_files%2Fimg%2FCNN%2Fimg_1.png)
+![img_1.png](../using_files/img/CNN/img_1.png)
 
 ```text
 全连接层的作用是将卷积提取的特征映射到每一类，方便损失函数打分。

@@ -48,13 +48,26 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 就可以实现目标函数（loss function）的下降
 ```
 
-![img.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Flinear%2Fimg.png)
+![img.png](../using_files/img/PyTorch2/linear/img.png)
 
 损失函数公式
 
-![img_1.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Flinear%2Fimg_1.png)
+![img_1.png](../using_files/img/PyTorch2/linear/img_1.png)
 
-![img_2.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Flinear%2Fimg_2.png)
+![img_2.png](../using_files/img/PyTorch2/linear/img_2.png)
+
+### 本目录代码说明
+
+- `1-linear_regression/`：梯度下降线性回归示例（`gd.py`、`data.csv`）
+- `5-cnn/`：卷积层测试脚本
+- `6-text_cls/`：文本分类小实验数据与提示词
+- `transformer/`：从零手写 Transformer 代码（`config.py`、`model.py`、`inference.py`、`utils.py`）
+- `test/`：环境安装与模型验证脚本
+
+相关理论文档已整理到：
+- [01-机器学习与深度学习基础](../01-机器学习与深度学习基础/README.md)（PyTorch 基础、梯度下降、CNN、RNN 等）
+- [02-Transformer与大模型架构](../02-Transformer与大模型架构/README.md)
+- [04-分布式训练篇](../04-分布式训练篇/DeepSpeed原理与实战.md)（原 `Pytorch&DeepSpeed.md` 已合并到此处）
 
 ### Reference(参考文档)
 

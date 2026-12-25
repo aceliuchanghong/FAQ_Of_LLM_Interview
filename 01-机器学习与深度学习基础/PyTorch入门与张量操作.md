@@ -6,7 +6,7 @@ Q0:什么是tensor(张量)?
 Tensor实际上就是一个多维数组（multi-dimensional array）
 ```
 
-![img.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Fconcepts%2Fimg.png)
+![img.png](../using_files/img/PyTorch2/concepts/img.png)
 
 ```python
 import torch
@@ -244,11 +244,11 @@ Q5:torch.optim.AdamW,SGD看看实现的原理,公式
 # SGD（随机梯度下降）
 ```
 
-![img_3.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Fconcepts%2Fimg_3.png)
+![img_3.png](../using_files/img/PyTorch2/concepts/img_3.png)
 
-![img_2.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Fconcepts%2Fimg_2.png)
+![img_2.png](../using_files/img/PyTorch2/concepts/img_2.png)
 
-![img_1.png](..%2Fusing_files%2Fimg%2FPyTorch2%2Fconcepts%2Fimg_1.png)
+![img_1.png](../using_files/img/PyTorch2/concepts/img_1.png)
 
 
 Q6:torch.argmax()
@@ -278,27 +278,48 @@ word_2_index = {"<PAD>": 0, "<UNK>": 1}
 
 Q8:Trainer的基础使用及原理
 
+HuggingFace 的 `Trainer` 就是把下面那套 PyTorch 训练循环（前向、算 loss、反向传播、梯度累积、混合精度、学习率调度、保存 checkpoint、评估）帮你包好了。平时只需传 `model`、`args`（`TrainingArguments`）、`train_dataset` 和 `data_collator`，调用 `trainer.train()` 就能跑。真要改 loss 或多模态定制，继承 `Trainer` 重写 `compute_loss` 就行。
+
 Q9:基础组件之Model
+
+`AutoModel` / `AutoModelForCausalLM` / `AutoModelForSequenceClassification` 这些类封装了权重加载和网络前向逻辑，通常用 `from_pretrained("模型路径或HF名称")` 直接拉取。
 
 Q10:基础组件之Tokenizer
 
+负责把文本切成 token 并转成词表 ID，同时处理 `padding`、`truncation`、`attention_mask` 和对话模板（`apply_chat_template`）。微调和推理必须用同一套 Tokenizer，不然 ID 对不上模型直接胡说。
+
 Q11:基础组件之Datasets
+
+`datasets` 库底层用 Apache Arrow 做内存映射，哪怕几十 GB 的 JSONL/Parquet 语料也不会一口气撑爆内存。常用 `.map()` 做批量预处理，`.filter()` 洗数据。
 
 Q12:基础组件之Pipeline
 
-Q13:基础组件之Evalaute
+最快验证模型效果的封装，比如 `pipeline("text-generation", model=...)`，内部串好了预处理 → 推理 → 后处理。适合快速测 demo，真上生产一般换 vLLM / SGLang。
 
-Q14:
+Q13:基础组件之Evaluate
 
-Q15:
+提供准确率、F1、BLEU、ROUGE 等常用指标的统一计算接口（`evaluate.load("accuracy")`），省得每次自己写评估逻辑出错。
 
-Q16:
+### 梯度下降与损失函数（核心直觉）
 
-Q17:
+训练神经网络说白了就是不断调参数，让“预测值和真实值之间的差距（损失函数）”尽量小。最常用的调参办法就是梯度下降：
 
-Q18:
+1. 初始化模型参数（权重 $w$ 和偏置 $b$）。
+2. 前向算一遍预测结果，并用损失函数 $J(p)$ 算出误差有多大。
+3. 反向传播算出 $J(p)$ 对参数 $p$ 的导数（梯度）——梯度指向误差上升最快的方向。
+4. 沿着梯度的**反方向**走一小步：$p = p - \text{lr} \cdot J'(p)$，其中 `lr` 就是学习率。
+5. 不断重复，直到误差降到足够小或达到设定步数。
 
-Q19:
+![img.png](../using_files/img/PyTorch2/linear/img.png)
+
+常见损失函数（回归常用 MSE 均方误差，分类常用 CrossEntropy 交叉熵）：
+
+![img_1.png](../using_files/img/PyTorch2/linear/img_1.png)
+
+![img_2.png](../using_files/img/PyTorch2/linear/img_2.png)
+
+对应手写代码可以看仓库里的 [`../pytorch/1-linear_regression/gd.py`](../pytorch/1-linear_regression/gd.py)。
+
 
 Pytorch如何使用多gpu?
 ```text
