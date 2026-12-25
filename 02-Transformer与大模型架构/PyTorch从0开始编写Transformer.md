@@ -29,15 +29,15 @@ Transformer 是一种神经网络结构，它利用了自注意力（self-attent
 
 #### 模块代码更新见下方
 
-![img.png](..%2Fusing_files%2Fimg%2Ftransformer%2Fwrite%2Fimg.png)
+![img.png](../using_files/img/transformer/write/img.png)
 
-![img_11.png](..%2Fusing_files%2Fimg%2Ftransformer%2Fimg_11.png)
+![img_11.png](../using_files/img/transformer/img_11.png)
 
-![img_1.png](..%2Fusing_files%2Fimg%2Ftransformer%2Fimg_1.png)
+![img_1.png](../using_files/img/transformer/img_1.png)
 
-![img_1.png](..%2Fusing_files%2Fimg%2Ftransformer%2Fwrite%2Fimg_1.png)
+![img_1.png](../using_files/img/transformer/write/img_1.png)
 
-![img_12.png](..%2Fusing_files%2Fimg%2Ftransformer%2Fimg_12.png)
+![img_12.png](../using_files/img/transformer/img_12.png)
 
 model.py
 
@@ -141,15 +141,10 @@ class TransformerBlock(nn.Module):
         self.ffn = FeedForwardNetwork(self.d_model, self.dropout)
 
     def forward(self, x):
-        output = self.ln1(x)
-        output = self.mha(output)
-        output = x + output
-
-        output = self.ln2(output)
-        output = self.ffn(output)
-        output = x + output
-
-        return output
+        # 残差连接必须累加到上一子层的输出上（先更新 x，再进 FFN 分支）
+        x = x + self.mha(self.ln1(x))
+        x = x + self.ffn(self.ln2(x))
+        return x
 
 
 class Model(nn.Module):
@@ -419,7 +414,7 @@ uv run train.py
 ```
 
 ### Reference(参考文档)
-* [论文:Attention Is All You Need](..%2Fusing_files%2Fpaper%2Fpytorch2transformer.pdf)
+* [论文:Attention Is All You Need](../using_files/paper/attention_is_all_you_need.pdf)
 * [原始论文地址](https://arxiv.org/abs/1706.03762)
 * [llm张-教学视频](https://space.bilibili.com/3546611527453161/lists/4721368)
 * 
